@@ -2,13 +2,17 @@
 
 import os
 import json
+import streamlit as st
 from dotenv import load_dotenv
 from google import genai
 from prompts import SYSTEM_PROMPT, build_user_message
 
-load_dotenv()  # reads .env and loads GEMINI_API_KEY into environment
+load_dotenv()  # reads .env and loads GEMINI_API_KEY into environment (for local dev)
 
-client = genai.Client(api_key=os.environ.get("GEMINI_API_KEY"))
+# Try .env first (local), fall back to Streamlit secrets (deployed)
+api_key = os.environ.get("GEMINI_API_KEY") or st.secrets.get("GEMINI_API_KEY")
+
+client = genai.Client(api_key=api_key)
 
 MODEL_NAME = "gemini-2.5-flash"
 
